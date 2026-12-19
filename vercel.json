@@ -1,0 +1,24 @@
+{
+  "redirects": [
+    {
+      "source": "/services",
+      "destination": "/services.html",
+      "permanent": true
+    },
+    {
+      "source": "/projects",
+      "destination": "/projects.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog-list",
+      "destination": "/monsoon-tips.html",
+      "permanent": true
+    },
+    {
+      "source": "/monsoon-proof-your-walls-best-color-shades-and-painting-tips",
+      "destination": "/monsoon-tips.html",
+      "permanent": true
+    }
+  ]
+}
