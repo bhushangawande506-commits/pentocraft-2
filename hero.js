@@ -1,3 +1,14 @@
+// Pictures further down wait, so the opening gets the whole connection first
+{
+const small=matchMedia('(max-width:760px)').matches,wait=[...document.querySelectorAll('img[data-src]')];let open=false;
+const take=i=>{if(!i.dataset.src)return Promise.resolve();const s=small&&i.dataset.m||i.dataset.src;delete i.dataset.src;return new Promise(r=>{i.onload=i.onerror=r;i.src=s})};
+// after the opening is ready: in page order, two at a time
+window.restOfPage=()=>{if(open)return;open=true;const q=[...wait],go=()=>{const i=q.shift();if(i)take(i).then(go)};go();go()};
+setTimeout(restOfPage,12000);
+// a visitor who scrolls sooner gets the next pictures at once
+const near=()=>{const v=innerHeight;let left=0;wait.forEach(i=>{if(!i.dataset.src)return;const b=(i.closest('#film')||i.closest('#pin')||i).getBoundingClientRect();if(b.top<v*2&&b.bottom>-v&&scrollY>20)take(i);else left++});if(!left)removeEventListener('scroll',near)};
+addEventListener('scroll',near,{passive:true});
+}
 // Homepage opening. Needs hero.css and the pictures in images/hero
 {
 const $=i=>document.getElementById(i),room=$('h-room'),cv=$('h-gl'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches,clock=()=>window.__t??performance.now()/1000;
@@ -75,7 +86,7 @@ void main(){vec2 fc=vec2(gl_FragCoord.x,uR.y-gl_FragCoord.y),px=fc/uS+uO,s=(px-V
 
 const gl=cv.getContext('webgl2',{antialias:false,alpha:false,preserveDrawingBuffer:false,powerPreference:'high-performance'});
 const load=s=>new Promise((y,n)=>{const i=new Image;i.onload=()=>y(i);i.onerror=n;i.src=s});
-let U,ready=false,dead=false;const lost=()=>{if(dead)return;dead=true;cv.remove();$('film').classList.add('still');dispatchEvent(new Event('resize'));cur=0;room.querySelector('img').src=window.HERO_IMG?.still||'images/hero/still.webp';label(0);say(1);chips.forEach(b=>b.disabled=true);$('h-hint').classList.remove('on')};
+let U,ready=false,dead=false;const lost=()=>{if(dead)return;dead=true;setTimeout(restOfPage,1500);cv.remove();$('film').classList.add('still');dispatchEvent(new Event('resize'));cur=0;room.querySelector('img').src=window.HERO_IMG?.still||'images/hero/still.webp';label(0);say(1);chips.forEach(b=>b.disabled=true);$('h-hint').classList.remove('on')};
 const boot=async()=>{const im=await Promise.all(['room','shade','sofa','plant','lamp'].map(n=>load(window.HERO_IMG?.[n]||'images/hero/'+n+'.webp')));
  const pr=gl.createProgram();for(const[k,s]of[[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]]){const h=gl.createShader(k);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(h));gl.attachShader(pr,h)}
  gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(pr));gl.useProgram(pr);
@@ -84,7 +95,7 @@ const boot=async()=>{const im=await Promise.all(['room','shade','sofa','plant','
  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
  im.forEach((i,k)=>{gl.activeTexture(gl.TEXTURE0+k);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,i);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,k===1?gl.LINEAR:gl.LINEAR_MIPMAP_LINEAR);for(const w of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,w,gl.CLAMP_TO_EDGE);gl.uniform1i(U(['tR','tS','t0','t1','t2'][k]),k)});
  {const n=new Uint8Array(128*128);let a=7;for(let i=0;i<n.length;i++){a=(a*1103515245+12345)%2147483648;n[i]=a>>>16}gl.activeTexture(gl.TEXTURE5);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,128,128,0,gl.RED,gl.UNSIGNED_BYTE,n);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.uniform1i(U('tN'),5)}
- ready=true;cv.addEventListener('webglcontextlost',e=>{e.preventDefault();lost()})};
+ ready=true;restOfPage();cv.addEventListener('webglcontextlost',e=>{e.preventDefault();lost()})};
 
 // size, kept light: fewer pixels if the phone cannot keep up
 let stale=false;let W=1,H=1,S=1,OX=0,OY=0,q=1,phone=false;
@@ -202,3 +213,27 @@ const run=t=>{requestAnimationFrame(run);const dt=Math.min((t-last)/1000,.05);la
  see(hm,n>0);hm.style.opacity=n.toFixed(3);hm.style.transform=`translate3d(${(x-tw*g/2).toFixed(2)}px,${(y-th*g/2+(1-n)*vh*.06).toFixed(2)}px,0) scale(${g.toFixed(5)})`};
 requestAnimationFrame(run)}
 }
+
+// Reviews: every review gives the wall a new colour, starting at the painter's brush
+addEventListener('DOMContentLoaded',()=>{
+const sec=document.getElementById('words'),rail=document.getElementById('rail');if(!sec||!rail||sec.hidden||!rail.children.length)return;
+const $r=i=>document.getElementById(i),stage=$r('say'),base=$r('sw'),blob=$r('sb'),tip=$r('st'),man=$r('sm'),still=matchMedia('(prefers-reduced-motion: reduce)').matches,open=$r('so'),end=$r('se');
+const all=[open,...rail.children,end];
+[...rail.children].forEach(li=>{const q=li.querySelector('blockquote');if(q.children.length)return;const t=q.textContent.split(' ');q.textContent='';q.append(...t.flatMap((w,i)=>{const s=document.createElement('span');s.textContent=w;s.style.setProperty('--i',i);return i?[' ',s]:[s]}))});
+all.forEach(e=>e.classList.add('sl'));sec.classList.add('go');sec.style.setProperty('--n',all.length-1);
+const col=e=>getComputedStyle(e).getPropertyValue('--c').trim();
+let now=0,anim=null;open.classList.add('on');base.style.background=col(open);tip.style.background=col(all[1]);
+const finish=()=>{if(!anim)return;const a=anim;anim=null;a.onfinish=null;a.cancel();base.style.background=col(all[now]);blob.style.visibility='hidden';all.forEach((e,i)=>{e.classList.remove('old');e.classList.toggle('on',i===now)});tip.style.background=all[now+1]?col(all[now+1]):'#f2a11f'};
+const show=n=>{finish();const a=all[now],b=all[n];now=n;tip.style.background=all[n+1]?col(all[n+1]):'#f2a11f';sec.style.setProperty('--t',getComputedStyle(b).getPropertyValue('--t'));
+ $r('pv').disabled=n===0;$r('nx').disabled=n===all.length-1;
+ if(still||!blob.animate){a.classList.remove('on');b.classList.add('on');base.style.background=col(b);return}
+ a.classList.add('old');b.classList.add('on');
+ const m=man.getBoundingClientRect(),s=stage.getBoundingClientRect(),x=m.left-s.left+m.width*.2358,y=m.top-s.top+m.height*.394,R=Math.hypot(Math.max(x,s.width-x),Math.max(y,s.height-y))*2.12/600;
+ blob.style.cssText=`left:${x-300}px;top:${y-300}px;background:${col(b)};visibility:visible`;
+ anim=blob.animate([{transform:'scale(.01) rotate(0deg)'},{transform:`scale(${(R*.2).toFixed(3)}) rotate(25deg)`,offset:.3,easing:'cubic-bezier(.3,.1,.3,1)'},{transform:`scale(${R.toFixed(3)}) rotate(60deg)`}],{duration:1150,easing:'cubic-bezier(.3,0,.6,.7)',fill:'forwards'});anim.onfinish=finish};
+const top=()=>sec.getBoundingClientRect().top,room=()=>sec.offsetHeight-stage.offsetHeight;
+let raf=0;const read=()=>{raf=0;const t=-top();if(t<-innerHeight||t>sec.offsetHeight)return;const n=Math.max(0,Math.min(all.length-1,Math.floor(t/room()*(all.length-.35)+.35)));if(n!==now)show(n)};
+addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(read)},{passive:true});addEventListener('resize',()=>{finish();read()});
+const go=n=>{n=Math.max(0,Math.min(all.length-1,n));scrollTo({top:scrollY+top()+room()*(n+.15)/(all.length-.35),behavior:still?'auto':'smooth'})};
+$r('pv').onclick=()=>go(now-1);$r('nx').onclick=()=>go(now+1);$r('pv').disabled=true;read();
+});
