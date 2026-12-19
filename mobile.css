@@ -1,0 +1,40 @@
+/* Phone fixes. Nothing here applies above 820px. */
+@media (max-width:820px){
+/* Call and WhatsApp bar stays away while the opening has its own Book button */
+html.in-hero .bar,html.in-hero #mob-bar{transform:translateY(110%)!important;visibility:hidden!important}
+/* header follows you, so the menu is always near */
+header{position:fixed!important;padding:12px 18px!important;transition:transform .3s,background-color .3s!important}
+header img{height:46px!important}
+html.scrolled header{background:rgb(16 18 22/.94)!important}
+html.scrolled header .lg img{filter:none!important}
+header.up{transform:none!important}
+html.head-up header{transform:translateY(-110%)!important}
+header details>div{max-height:calc(100svh - 90px);overflow:auto}
+header summary,header details a{min-height:48px!important}
+html{scroll-padding-top:80px}
+}
+@media (max-width:760px){
+/* homepage: less empty space between sections */
+#film{height:330vh!important}
+#hang{gap:64px 0!important;padding-top:104px!important;padding-bottom:72px!important}
+#hang figure{margin-left:0!important;margin-right:0!important;gap:18px!important}
+#hang figcaption{text-align:left!important;justify-items:start!important}
+#try{padding-top:72px!important}#try>p{margin:16px 18px 32px!important}
+#how{padding:76px 18px 20px!important}#how h2{margin-bottom:36px!important}
+#how .pic{aspect-ratio:1/1!important;margin-bottom:20px!important}
+#how li{min-height:0!important;padding:30px 0!important;gap:12px!important}
+#home{margin-top:36px!important}
+#years{padding:72px 18px!important;gap:30px!important}
+#words{padding:72px 0!important}#words .top{padding-bottom:32px!important}
+#rail{padding-bottom:40px!important}#rail blockquote{min-height:210px!important}#rail .pic+blockquote{min-height:150px!important}
+#visit{padding:72px 18px!important;gap:34px!important}
+footer .big{margin-bottom:36px!important}
+footer .big+div{display:grid!important;grid-template-columns:5fr 6fr!important;gap:4px 16px!important}footer .big+div a{font-size:15.5px;white-space:nowrap}
+/* other pages */
+.plain{padding:112px 0 48px!important}.plain h1{max-width:none!important;font-size:min(13.4vw,84px)!important}
+.sec{padding-top:64px!important;padding-bottom:64px!important}.head{margin-bottom:34px!important}
+.cta{padding:64px 0!important}.cta .btn,#ct .btn{flex:1 1 100%}
+#ct{padding:112px 0 64px!important}#ct p{margin:20px 0!important}#ct dl{margin-top:32px!important}
+.hero .tx,.hero.r .tx{padding-top:108px!important}
+}
+@media (max-width:380px){#hang h2,#try h2,#how h2,#words h2,h2{font-size:46px}}
