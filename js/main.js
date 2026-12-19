@@ -113,7 +113,7 @@ if(form){
   nm.addEventListener('input',()=>setFieldError(nm,nmErr,''));
   ph.addEventListener('input',()=>setFieldError(ph,phErr,''));
 
-  form.addEventListener('submit',async e=>{
+  form.addEventListener('submit',e=>{
     e.preventDefault();
     said.textContent='';
     said.classList.remove('is-err');
@@ -150,33 +150,25 @@ if(form){
       return;
     }
 
-    const endpoint=(SETTINGS.formEndpoint||'').trim();
-    if(!endpoint){
-      said.textContent=`Thank you, ${name}. This is a design preview, so nothing was sent.`;
-      return;
-    }
-
+    const area=ar?ar.value.trim():'';
     const services=[...form.querySelectorAll('fieldset input[type="checkbox"]:checked')].map(c=>c.getAttribute('aria-label')||c.id);
-    const payload={name,phone:phone10,area:ar?ar.value.trim():'',services};
+    const lines=[
+      'Hi Paintocraft, I would like to book a site visit.',
+      `Name: ${name}`,
+      `Phone: ${phone10}`,
+    ];
+    if(area)lines.push(`Area: ${area}`);
+    if(services.length)lines.push(`Work needed: ${services.join(', ')}`);
+    const waUrl=`https://wa.me/919158900012?text=${encodeURIComponent(lines.join('\n'))}`;
+    window.open(waUrl,'_blank','noopener,noreferrer');
 
-    submitBtn.disabled=true;
-    submitBtn.setAttribute('aria-busy','true');
-    try{
-      const res=await fetch(endpoint,{
-        method:'POST',
-        headers:{'Content-Type':'application/json','Accept':'application/json'},
-        body:JSON.stringify(payload),
-      });
-      if(!res.ok)throw new Error('Request failed');
-      said.textContent=`Thank you, ${name}. We have received your request and will contact you soon.`;
-      form.reset();
-    }catch(_){
-      said.classList.add('is-err');
-      said.textContent='Sorry, we could not send your request right now. Please try again in a moment.';
-    }finally{
-      submitBtn.disabled=false;
-      submitBtn.removeAttribute('aria-busy');
-    }
+    said.textContent='WhatsApp is opening with your details. Press Send there to finish your booking. ';
+    const again=document.createElement('a');
+    again.href=waUrl;
+    again.target='_blank';
+    again.rel='noopener noreferrer';
+    again.textContent='Open WhatsApp again';
+    said.append(again);
   });
 }
 
