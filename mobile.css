@@ -29,7 +29,8 @@ html{scroll-padding-top:80px}
 #rail{padding-bottom:40px!important}#rail blockquote{min-height:210px!important}#rail .pic+blockquote{min-height:150px!important}
 #visit{padding:72px 18px!important;gap:34px!important}
 footer .big{margin-bottom:36px!important}
-footer .big+div{display:grid!important;grid-template-columns:5fr 6fr!important;gap:4px 16px!important}footer .big+div a{font-size:15.5px;white-space:nowrap}
+footer .big+div{display:grid!important;grid-template-columns:1fr 1fr!important;gap:4px 16px!important}
+footer .big+div a[href^="tel:"],footer .big+div a[href*="wa.me"]{order:1;grid-column:1/-1}
 /* other pages */
 .plain{padding:112px 0 48px!important}.plain h1{max-width:none!important;font-size:min(13.4vw,84px)!important}
 .sec{padding-top:64px!important;padding-bottom:64px!important}.head{margin-bottom:34px!important}
