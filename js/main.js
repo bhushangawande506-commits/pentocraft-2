@@ -113,7 +113,7 @@ if(form){
   nm.addEventListener('input',()=>setFieldError(nm,nmErr,''));
   ph.addEventListener('input',()=>setFieldError(ph,phErr,''));
 
-  form.addEventListener('submit',e=>{
+  form.addEventListener('submit',async e=>{
     e.preventDefault();
     said.textContent='';
     said.classList.remove('is-err');
@@ -150,25 +150,42 @@ if(form){
       return;
     }
 
-    const area=ar?ar.value.trim():'';
-    const services=[...form.querySelectorAll('fieldset input[type="checkbox"]:checked')].map(c=>c.getAttribute('aria-label')||c.id);
-    const lines=[
-      'Hi Paintocraft, I would like to book a site visit.',
-      `Name: ${name}`,
-      `Phone: ${phone10}`,
-    ];
-    if(area)lines.push(`Area: ${area}`);
-    if(services.length)lines.push(`Work needed: ${services.join(', ')}`);
-    const waUrl=`https://wa.me/919158900012?text=${encodeURIComponent(lines.join('\n'))}`;
-    window.open(waUrl,'_blank','noopener,noreferrer');
+    const endpoint=(SETTINGS.formEndpoint||'').trim();
+    if(!endpoint){
+      // no server: the booking goes out as a WhatsApp message that the visitor sends
+      const area=ar?ar.value.trim():'',work=[...form.querySelectorAll('fieldset input[type="checkbox"]:checked')].map(c=>c.getAttribute('aria-label')||c.closest('label')?.textContent.trim()||c.id);
+      const msg=['Hi Paintocraft, I would like to book a site visit.','Name: '+name,'Phone: '+phone10];
+      if(area)msg.push('Area: '+area);
+      if(work.length)msg.push('Work needed: '+work.join(', '));
+      const url=`https://wa.me/${SETTINGS.whatsapp}?text=${encodeURIComponent(msg.join('\n'))}`;
+      window.open(url,'_blank','noopener');
+      const again=document.createElement('a');
+      again.href=url;again.target='_blank';again.rel='noopener';again.textContent='Open WhatsApp again';
+      said.replaceChildren('WhatsApp is opening with your details. Press Send there to finish your booking. ',again);
+      return;
+    }
 
-    said.textContent='WhatsApp is opening with your details. Press Send there to finish your booking. ';
-    const again=document.createElement('a');
-    again.href=waUrl;
-    again.target='_blank';
-    again.rel='noopener noreferrer';
-    again.textContent='Open WhatsApp again';
-    said.append(again);
+    const services=[...form.querySelectorAll('fieldset input[type="checkbox"]:checked')].map(c=>c.getAttribute('aria-label')||c.id);
+    const payload={name,phone:phone10,area:ar?ar.value.trim():'',services};
+
+    submitBtn.disabled=true;
+    submitBtn.setAttribute('aria-busy','true');
+    try{
+      const res=await fetch(endpoint,{
+        method:'POST',
+        headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body:JSON.stringify(payload),
+      });
+      if(!res.ok)throw new Error('Request failed');
+      said.textContent=`Thank you, ${name}. We have received your request and will contact you soon.`;
+      form.reset();
+    }catch(_){
+      said.classList.add('is-err');
+      said.textContent='Sorry, we could not send your request right now. Please try again in a moment.';
+    }finally{
+      submitBtn.disabled=false;
+      submitBtn.removeAttribute('aria-busy');
+    }
   });
 }
 

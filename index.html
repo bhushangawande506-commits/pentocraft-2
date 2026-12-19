@@ -23,7 +23,7 @@
 html{scroll-behavior:auto}
 body{margin:0;background:#3a70cd;color:#fff;font:17px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,.word{font-family:"Instrument Serif",Georgia,serif;font-weight:400;margin:0;letter-spacing:-.02em}
-#bg{position:fixed;inset:0;z-index:-1;background:#3a70cd;will-change:transform}
+#bg{position:fixed;inset:0;z-index:-1;background:#4f6672;transition:background-color .7s}
 a{color:inherit}a:focus-visible{outline:3px solid #fff;outline-offset:4px}
 .btn{display:inline-flex;align-items:center;min-height:54px;padding:0 28px;background:#fff;color:#16181b;text-decoration:none;font-weight:600;border-radius:99px;transition:transform .25s}
 .btn:hover{transform:scale(1.04)}
@@ -50,6 +50,7 @@ a{color:inherit}a:focus-visible{outline:3px solid #fff;outline-offset:4px}
   ]
 }
 </script>
+<link rel="stylesheet" href="hero.css">
 <link rel="stylesheet" href="mobile.css">
 </head>
 <body>
@@ -61,52 +62,28 @@ header.solid{background:rgb(20 24 30/.78)}
 header.up{transform:translateY(-110%)}
 header a{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;font-weight:600}
 header .logo{font-size:21px}
-#film{height:420vh;position:relative}
-#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#3a70cd}
-.lay{position:absolute;inset:0}
-.fit{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:45% 100%}
-.lay{will-change:transform}.lay+.lay{transform:translate3d(-112%,0,0)}
-.lay svg{position:absolute;left:calc(100% - 1px);top:0;width:9%;height:100%;display:block}
-#shade,#man{will-change:transform}
-.word{position:absolute;left:38vw;right:0;text-align:left;line-height:.82;color:#f4f3ef;white-space:nowrap;will-change:transform,opacity}
-.word{font-size:min(22.5vw,52vh);top:calc((100% - var(--bar))*.47);margin-top:-.43em}
-h1.word{font-size:min(11.4vw,25vh);line-height:.9;margin-top:-.9em}
-#stage{--bar:104px}
-.fit{height:calc(100% - var(--bar))}
-#cap{position:absolute;left:0;right:0;bottom:0;height:var(--bar);padding:0 max(4vw,18px);display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:clamp(18px,2.6vw,44px);background:#f6f4ee;color:#16181b}
-#name{font:400 clamp(46px,4.8vw,78px)/1 "Instrument Serif",Georgia,serif;letter-spacing:-.02em;min-width:3.4em}
-#cap p{margin:0;max-width:40ch;font-size:17px;line-height:1.4;text-wrap:balance}
-#chips{display:flex}
-#chips button{width:52px;height:60px;padding:0;border:0;background:none;display:grid;align-items:center;cursor:pointer}
-#chips i{display:block;height:44px;transition:height .35s}
-#chips [aria-pressed=true] i{height:60px}
-#chips button:focus-visible{outline:3px solid #16181b;outline-offset:2px}
-#cap .btn{background:#16181b;color:#fff;white-space:nowrap}
-@media(max-width:760px){.word{left:0;text-align:center;margin-top:0;font-size:min(38vw,20vh);top:10vh}h1.word{font-size:min(18vw,9.5vh);top:9.5vh;line-height:.88;margin-top:0}.fit{object-position:8% 100%}
-#stage{--bar:212px}.fit{top:5%;height:calc(95% - var(--bar))}#shade{top:0;height:calc(100% - var(--bar))}
-#cap{grid-template-columns:minmax(0,1fr) auto;align-content:center;gap:12px 16px}#cap p{order:1;grid-column:1/-1;font-size:16px;min-height:2.8em}#cap .btn{order:2;grid-column:1/-1;justify-content:center;min-height:50px}#name{min-width:0}#chips button{width:44px;height:52px}#chips i{height:36px}#chips [aria-pressed=true] i{height:52px}}
-@media(max-width:380px){#name{font-size:40px}}
-@media(max-width:760px) and (max-height:700px){.fit{top:10%;height:calc(90% - var(--bar))}#shade{top:0;height:calc(100% - var(--bar))}}
 .mn{display:none;position:relative}.mn summary{list-style:none;cursor:pointer;min-height:46px;padding:0 22px;display:flex;align-items:center;background:rgb(16 18 22/.6);border-radius:99px;font-weight:600}.mn summary::-webkit-details-marker{display:none}.mn div{position:absolute;right:0;top:54px;background:#16181b;padding:12px 26px;display:grid;min-width:200px}
 @media(max-width:820px){header nav{display:none!important}.mn{display:block}}
 figcaption b a{text-decoration:none}figcaption b a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 </style>
 <header id="top"><a class="logo" href="index.html" aria-label="Paintocraft home"><img src="images/logo.png" alt="paintOcraft" style="display:block;height:62px;width:auto"></a><nav aria-label="Main"><a href="services.html">Services</a><a href="projects.html">Projects</a><a href="about.html">About</a><a href="#try">Colours</a><a href="#words">Reviews</a><a href="contact.html">Contact</a></nav><details class="mn"><summary>Menu</summary><div><a href="services.html">Services</a><a href="projects.html">Projects</a><a href="about.html">About</a><a href="monsoon-tips.html">Tips</a><a href="contact.html">Contact</a></div></details></header><script src="mobile.js"></script>
 <main>
-<section id="film" aria-label="One room, four colours">
-<div id="stage">
-<div id="cols"></div>
-<img id="shade" class="fit" src="images/shade2.webp" alt="">
-<h1 class="word" id="w0">Your walls <br>set the mood</h1>
-<div class="word" id="w1" aria-hidden="true">Fresh</div><div class="word" id="w2" aria-hidden="true">Rich</div><div class="word" id="w3" aria-hidden="true">Warm</div>
-<img id="man" class="fit" src="images/room2.webp" alt="A smiling man in a yellow shirt leans on a white ladder, brush in hand, in front of a freshly painted wall" fetchpriority="high">
-<div id="cap"><div id="name">Cobalt</div><p id="line">House painting in Pune, by people with 30+ years in paint. Scroll to repaint this room.</p><div id="chips" role="group" aria-label="Wall colour"></div><a class="btn" href="#visit">Book a site visit</a></div>
+<section id="film" aria-label="A bare room gets its colour"><div id="h-s" class="dull">
+<div id="h-room"><img src="images/hero/room.webp" alt="An empty room with a bare, stained cement wall and sunlight falling across it" fetchpriority="high"><canvas id="h-gl" aria-hidden="true"></canvas>
+<div class="h-t" id="h-miss"><span class="h-ln"><span>Something</span></span> <span class="h-ln"><span>is missing.</span></span> </div><h1 class="h-t"><span class="h-ln"><span>Your walls</span></span> <span class="h-ln"><span>set the mood</span></span> </h1><div class="h-t w" aria-hidden="true"><span class="h-ln"><span>Fresh</span></span> </div><div class="h-t w" aria-hidden="true"><span class="h-ln"><span>Calm</span></span> </div><div class="h-t w" aria-hidden="true"><span class="h-ln"><span>Rich</span></span> </div>
+<div id="h-hint"><span class="h-tap">Tap</span><span class="h-clk">Click</span> to throw the paint</div><div id="h-cue" aria-hidden="true">Scroll<i></i></div></div>
+<div id="h-top"></div>
+<div id="h-cap"><div id="h-name" aria-live="polite">Colour</div><p id="h-line">House painting in Pune, by people with 30+ years in paint.</p><div id="h-chips" role="group" aria-label="Wall colour"></div><a class="btn" href="#visit">Book a site visit</a></div>
+<div class="h-wd" style="--c:#158763;--a:rgb(21 135 99/.25)"><img src="images/hero/world-green.webp" alt="A cream panelled door in a soft green wall" decoding="async"><div class="h-tn"></div><div class="h-gl"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="g1r" cx=".5" cy=".46" r=".5"><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset=".9" stop-color="#000" stop-opacity=".3"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></radialGradient><linearGradient id="g1t" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".62"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><radialGradient id="g1b" cx=".5" cy="1" r=".55"><stop stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><circle cx="50" cy="50" r="50" fill="url(#g1r)"/><ellipse cx="50" cy="22" rx="33" ry="17" fill="url(#g1t)"/><ellipse cx="50" cy="93" rx="34" ry="12" fill="url(#g1b)"/><g fill="#fff" opacity=".75" style="filter:blur(.7px)"><path d="M20 33q4-8 10-12l3 4q-6 4-9 10z"/><path d="M17.500 40l1.700-4.600 4.200 1.700-1.500 4.200z"/></g></svg></div></div><div class="h-sh g1"></div><div class="h-wt" id="x1"><h2><span class="h-ln"><span>30+ years</span></span></h2><p>of putting colour on walls.</p></div>
+<div class="h-wd" style="--c:#3a70cd;--a:rgb(58 112 205/.25)"><img src="images/hero/world-blue.webp" alt="A couple sits on the floor, resting against their blue wall" decoding="async"><div class="h-tn"></div><div class="h-gl"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="g2r" cx=".5" cy=".46" r=".5"><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset=".9" stop-color="#000" stop-opacity=".3"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></radialGradient><linearGradient id="g2t" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".62"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><radialGradient id="g2b" cx=".5" cy="1" r=".55"><stop stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><circle cx="50" cy="50" r="50" fill="url(#g2r)"/><ellipse cx="50" cy="22" rx="33" ry="17" fill="url(#g2t)"/><ellipse cx="50" cy="93" rx="34" ry="12" fill="url(#g2b)"/><g fill="#fff" opacity=".75" style="filter:blur(.7px)"><path d="M20 33q4-8 10-12l3 4q-6 4-9 10z"/><path d="M17.500 40l1.700-4.600 4.200 1.700-1.500 4.200z"/></g></svg></div></div><div class="h-sh g2"></div><div class="h-wt" id="x2"><div class="h-sts" aria-hidden="true"><i style="--n:0"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3l-5.3-5 7.2-.9z"/></svg></i><i style="--n:1"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3l-5.3-5 7.2-.9z"/></svg></i><i style="--n:2"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3l-5.3-5 7.2-.9z"/></svg></i><i style="--n:3"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3l-5.3-5 7.2-.9z"/></svg></i><i style="--n:4"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3l-5.3-5 7.2-.9z"/></svg></i></div><h2><span class="h-ln"><span>5.0 stars</span></span></h2><p>from 160 reviews on Google.</p></div>
+<div class="h-wd" style="--c:#b02c4a;--a:rgb(176 44 74/.25)"><img src="images/hero/world-red.webp" alt="A woman in a printed saree leans on a ladder with a cup of tea by a red wall" decoding="async"><div class="h-tn"></div><div class="h-gl"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="g3r" cx=".5" cy=".46" r=".5"><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset=".9" stop-color="#000" stop-opacity=".3"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></radialGradient><linearGradient id="g3t" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".62"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><radialGradient id="g3b" cx=".5" cy="1" r=".55"><stop stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><circle cx="50" cy="50" r="50" fill="url(#g3r)"/><ellipse cx="50" cy="22" rx="33" ry="17" fill="url(#g3t)"/><ellipse cx="50" cy="93" rx="34" ry="12" fill="url(#g3b)"/><g fill="#fff" opacity=".75" style="filter:blur(.7px)"><path d="M20 33q4-8 10-12l3 4q-6 4-9 10z"/><path d="M17.500 40l1.700-4.600 4.200 1.700-1.500 4.200z"/></g></svg></div></div><div class="h-sh g3"></div><div class="h-wt" id="x3"><h2><span class="h-ln"><span>No surprises</span></span></h2><p>You get an exact quotation before we start.</p><a class="btn" href="#visit">Book a site visit</a></div>
+<div class="h-wd" style="--c:#cf6d12;--a:#cf6d12"><i></i><div class="h-tn h-pt"></div><div class="h-gl"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="g4r" cx=".5" cy=".46" r=".5"><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset=".9" stop-color="#000" stop-opacity=".3"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></radialGradient><linearGradient id="g4t" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".62"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><radialGradient id="g4b" cx=".5" cy="1" r=".55"><stop stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><circle cx="50" cy="50" r="50" fill="url(#g4r)"/><ellipse cx="50" cy="22" rx="33" ry="17" fill="url(#g4t)"/><ellipse cx="50" cy="93" rx="34" ry="12" fill="url(#g4b)"/><g fill="#fff" opacity=".75" style="filter:blur(.7px)"><path d="M20 33q4-8 10-12l3 4q-6 4-9 10z"/><path d="M17.500 40l1.700-4.600 4.200 1.700-1.500 4.200z"/></g></svg></div></div>
 </div>
 </section>
 
 <style>
 #hang{padding:22vh max(5vw,18px) 16vh;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18vh 3vw;align-items:center}
-#hang{position:relative}#drip{position:absolute;left:0;top:-1px;background:#f6f4ee;width:100%;height:clamp(54px,9vw,130px);display:block;fill:#f2a11f;pointer-events:none}
+#hang{position:relative}
 #hang h2{grid-column:1/-1;font-size:clamp(54px,10.4vw,180px);line-height:.9;text-wrap:balance}
 figure{margin:0;grid-column:1/-1;display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:4vw;align-items:end}
 .fr{overflow:hidden;background:#fff;padding:clamp(8px,1.1vw,18px);box-shadow:0 34px 60px -24px rgb(0 0 0/.5),0 4px 10px rgb(0 0 0/.18)}
@@ -123,8 +100,8 @@ figcaption span{text-wrap:balance;max-width:30ch;font-size:19px}
 #visit h2{font-size:clamp(62px,13vw,230px);line-height:.86;text-wrap:balance}
 #visit p{margin:0;max-width:38ch;font-size:20px}
 </style>
-<section id="hang"><svg id="drip" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
-<h2 data-c="#b5701a">Every wall has a colour waiting</h2>
+<section id="hang">
+<h2 data-c="#cf6d12">Every wall has a colour waiting</h2>
 <figure class="a" data-c="#9a4324"><div class="fr"><div><img loading="lazy" src="images/house.webp" alt="A cream two storey house with green roof tiles and a wide lawn"></div></div><figcaption><b><a href="exterior.html">Exterior</a></b><span>Outside walls prepared and painted to face both sun and monsoon.</span></figcaption></figure>
 <figure class="b" data-c="#14563a"><div class="fr"><div><img loading="lazy" src="images/brush.webp" alt="A man leans on a ladder in front of a bold green brush stroke on a white wall"></div></div><figcaption><b><a href="designer-walls.html">Designer walls</a></b><span>Textures, patterns and feature walls made for your room.</span></figcaption></figure>
 <figure class="c" data-c="#8a1f4d"><div class="fr"><div><img loading="lazy" src="images/green.webp" alt="A laughing couple sit back to back against a fresh lime green wall"></div></div><figcaption><b><a href="interior.html">Interior</a></b><span>Walls and trim, one room or the whole home.</span></figcaption></figure>
@@ -153,25 +130,54 @@ figcaption span{text-wrap:balance;max-width:30ch;font-size:19px}
 </section>
 
 <style>
-#how{padding:20vh max(5vw,18px) 8vh;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0 7vw}
-#how h2{grid-column:1/-1;font-size:clamp(54px,10.4vw,180px);line-height:.9;margin-bottom:12vh;text-wrap:balance}
-#how .pic{position:sticky;top:10vh;height:80vh;overflow:hidden;background:#fff;padding:clamp(8px,1.1vw,18px);box-shadow:0 34px 60px -24px rgb(0 0 0/.5)}
-#how .pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:38% 50%}
-ol{list-style:none;margin:0;padding:0}
-#how li{min-height:72vh;display:flex;flex-direction:column;justify-content:center;gap:20px}
-#how b{font:400 clamp(52px,7.4vw,128px)/.88 "Instrument Serif",Georgia,serif;letter-spacing:-.02em}
-#how span{font-size:20px;max-width:34ch}
-@media(max-width:760px){#how{grid-template-columns:minmax(0,1fr)}#how .pic{position:static;height:auto;aspect-ratio:4/5;margin-bottom:6vh}#how li{min-height:46vh}}
+#how{padding:20vh 0 0}#how h2{padding:0 max(5vw,18px);font-size:clamp(54px,10.4vw,180px);line-height:.9;margin:0;text-wrap:balance}
+#how h2{color:#16181b}
+#pin{position:relative;height:459vh;height:459svh}
+#wall4{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;--p:min(86vh,48vw)}
+.wl{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+#old,.lt{-webkit-mask-image:linear-gradient(transparent,#000 16%);mask-image:linear-gradient(transparent,#000 16%)}
+/* strokes of one wide roller, side by side */
+.coat4{position:absolute;inset:0;display:flex;visibility:hidden;z-index:2}.coat4.c2{z-index:4}.coat4 i{flex:1;margin-right:-1px;height:100%;transform:translate3d(0,101%,0);will-change:transform;background:linear-gradient(90deg,rgb(0 0 0/.03),transparent 3%,rgb(255 255 255/.04) 12%,transparent 34%,rgb(0 0 0/.014) 50%,transparent 66%,rgb(255 255 255/.04) 86%,transparent 97%,rgb(0 0 0/.03)),var(--c)}
+.tool{position:absolute;z-index:5;left:0;top:0;width:22.475vw;visibility:hidden;will-change:transform;pointer-events:none}.tool img{display:block;width:100%;height:auto}.tool::after{content:"";position:absolute;top:99.5%;left:45.6%;width:5.5%;height:130vh;background:linear-gradient(90deg,#7d8288,#e9ecee 30%,#b4b9bd 55%,#6c7177)}
+.lt{z-index:4}
+#ptr{position:absolute;left:-3vw;bottom:0;height:var(--p);width:auto;aspect-ratio:1;max-width:none;display:block}
+#crew{position:absolute;inset:0;z-index:7;will-change:transform}
+/* one step at a time, large on the wall */
+#how ol{position:absolute;left:47vw;right:4vw;top:50%;margin:0;padding:0;list-style:none;color:#16181b}#how li{position:absolute;left:0;right:0;top:0;transform:translateY(-50%);visibility:hidden;transition:visibility 0s .42s}#how li{z-index:1}#how li:nth-child(3){z-index:3}#how li:last-child{color:#fff;z-index:6}#how li:nth-child(2){transform:translateY(calc(-50% - 17vh))}#how li.on{visibility:visible;transition-delay:0s}
+#how b{display:block;overflow:hidden;overflow:clip;padding:.04em .08em .2em 0;margin-bottom:-.06em;white-space:nowrap;font:400 min(8.2vw,20vh)/.88 "Instrument Serif",Georgia,serif;letter-spacing:-.025em}#how b i{display:block;font-style:normal;transform:translate3d(0,120%,0);transition:transform .42s cubic-bezier(.55,0,.85,.4)}#how li.on b i{transform:none;transition:transform .95s .3s cubic-bezier(.16,1,.3,1)}
+#how li span{display:block;max-width:29ch;font-size:clamp(19px,1.85vw,28px);line-height:1.34;font-weight:500;opacity:0;transform:translate3d(0,16px,0);transition:opacity .25s,transform .4s}#how li.on span{opacity:1;transform:none;transition:opacity .6s .5s,transform .9s .5s cubic-bezier(.16,1,.3,1)}
+/* measuring lines */
+.ms{position:absolute;z-index:1;color:#16181b;font-size:16px;font-weight:600}.ms::before{content:"";position:absolute;background:currentColor}.ms::after{content:"";position:absolute}
+#mw{left:47vw;right:4vw;top:13vh;height:24px;transform-origin:0 50%}#mw::before{left:0;right:0;top:11px;height:2px}#mw::after{inset:0;border:solid currentColor;border-width:0 2px}
+#mh{left:44vw;top:17vh;bottom:9vh;width:24px;transform-origin:50% 0}#mh::before{top:0;bottom:0;left:11px;width:2px}#mh::after{inset:0;border:solid currentColor;border-width:2px 0}
+/* the estimate */
+#est{position:absolute;z-index:3;right:5vw;bottom:7vh;width:min(43vw,620px);background:#fff;color:#16181b;box-shadow:0 18px 34px -12px rgb(60 20 0/.5);transform:translate3d(0,140%,0);will-change:transform;font-size:clamp(14px,1.15vw,17px)}#est p{margin:0;padding:9px 14px;background:#1d6f42;color:#fff;font-weight:600}#est table{width:100%;border-collapse:collapse}#est th,#est td{border:1px solid #d5d9d6;padding:min(1vh,9px) 12px;text-align:left;font-weight:500}#est thead th{background:#eef2ef;font-weight:600}#est td u{display:block;height:9px;width:var(--w);background:#c9d1cc;text-decoration:none}
+@media(max-width:760px),(max-aspect-ratio:1/1){#wall4{--p:42svh}#ptr{left:50%;margin-left:-24svh}#how ol{left:20px;right:20px;top:9svh}#how li,#how li:nth-child(2){transform:none}#mh{display:none}#how b{font-size:min(16.6vw,9.6svh)}#how li span{font-size:min(19px,2.6svh);max-width:32ch}#mw{left:20px;right:20px;top:5svh}#mh{left:auto;right:10px;top:33svh;bottom:45svh}#est{left:20px;right:20px;width:auto;bottom:auto;top:34svh;font-size:14px}#est th,#est td{padding:min(.75svh,7px) 10px}.coat4 i:nth-child(n+4){display:none}.tool{width:37.46vw}}
+@media(max-height:540px) and (orientation:landscape){#est{bottom:3vh;width:40vw;font-size:12px}#est p{padding:5px 10px}#est th,#est td{padding:2px 8px}#est tbody tr:nth-child(n+4){display:none}#how li:nth-child(2){transform:translateY(-95%)}#how li span{font-size:16px}#mw{top:6vh}}
+@media(max-width:760px) and (max-height:640px){#est{top:33svh;font-size:12.5px}#est tbody tr:nth-child(n+4){display:none}}
+/* the family waits behind the painter, full screen */
+#fam{position:absolute;z-index:6;left:50%;top:min(0px,calc((100svh - 66.667vw)*.16));width:max(100vw,150vh);width:max(100vw,150svh);aspect-ratio:3/2;margin-left:calc(max(100vw,150svh)/-2);opacity:0;transform-origin:39.1% 29.6%;will-change:transform,opacity}
+#fam img{display:block;width:100%;height:100%}
+#how #hm{position:absolute;z-index:6;left:0;top:0;margin:0;padding:0;white-space:nowrap;line-height:1;color:#fff;transform-origin:0 0;will-change:transform,opacity;opacity:0}
+@media(max-width:760px),(max-aspect-ratio:1/1){#fam{top:auto;bottom:0;width:118svh;margin-left:-47.5svh}#fam img{-webkit-mask-image:linear-gradient(transparent,#000 12%);mask-image:linear-gradient(transparent,#000 12%)}}
 </style>
 <section id="how">
-<h2 data-c="#23509c">From first visit to last coat</h2>
-<div><div class="pic"><img loading="lazy" src="images/fan.webp" alt="A smiling painter in denim overalls holds up a fan of colour cards beside his ladder"></div></div>
+<h2 data-c="#e08a62">From first visit to last coat</h2>
+<div id="pin"><i data-c="#e08a62" style="position:absolute;top:289vh"></i><i data-c="#2b3f86" style="position:absolute;top:304vh"></i>
+<div id="wall4"><img id="old" class="wl" src="images/hero/oldwall.webp" width="1600" height="708" fetchpriority="low" alt="An old wall with stains and peeling paint">
+<div class="ms" id="mw" aria-hidden="true"></div><div class="ms" id="mh" aria-hidden="true"></div>
+<div id="est" aria-hidden="true"><p>Your estimate</p><table><thead><tr><th>Work</th><th>Area</th><th>Rate</th><th>Cost</th></tr></thead><tbody><tr><th scope="row">Walls</th><td><u style="--w:70%"></u></td><td><u style="--w:55%"></u></td><td><u style="--w:80%"></u></td></tr><tr><th scope="row">Ceiling</th><td><u style="--w:50%"></u></td><td><u style="--w:55%"></u></td><td><u style="--w:62%"></u></td></tr><tr><th scope="row">Putty and primer</th><td><u style="--w:66%"></u></td><td><u style="--w:40%"></u></td><td><u style="--w:58%"></u></td></tr><tr><th scope="row">Paint</th><td><u style="--w:70%"></u></td><td><u style="--w:62%"></u></td><td><u style="--w:88%"></u></td></tr></tbody></table></div>
+<div class="coat4" style="--c:#f4f1ea"><i></i><i></i><i></i><i></i><i></i></div><div class="coat4 c2" style="--c:#2f4791"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="tool" aria-hidden="true"><img src="images/hero/roller-white.webp" width="672" height="330" fetchpriority="low" alt=""></div><div class="tool" aria-hidden="true"><img src="images/hero/roller-blue.webp" width="672" height="330" fetchpriority="low" alt=""></div>
+<img class="wl lt" src="images/hero/dim.webp" alt=""><img class="wl lt" src="images/hero/sun.webp" alt="">
+<div id="fam"><img src="images/family.webp" width="1700" height="1133" alt="A family hang a large white picture frame on a deep blue wall they have just painted"></div><h2 id="hm">Home.</h2>
 <ol>
-<li data-c="#23509c"><b>We visit</b><span>We look at every wall, measure it and listen to how you want the room to feel.</span></li>
-<li data-c="#127256"><b>You see the cost</b><span>A precise estimate in a clear Excel sheet, so you know what each part costs.</span></li>
-<li data-c="#9c2643"><b>We prepare</b><span>Surfaces are cleaned, filled and sanded smooth. Good colour starts underneath.</span></li>
-<li data-c="#a8620f"><b>We paint</b><span>A mechanised process gives an even finish, wall after wall.</span></li>
+<li><b><i>We visit</i></b><span>We look at every wall, measure it and listen to how you want the room to feel.</span></li>
+<li><b><i>You see the cost</i></b><span>A precise estimate in a clear Excel sheet, so you know what each part costs.</span></li>
+<li><b><i>We prepare</i></b><span>Surfaces are cleaned, filled and sanded smooth. Good colour starts underneath.</span></li>
+<li><b><i>We paint</i></b><span>A mechanised process gives an even finish, wall after wall.</span></li>
 </ol>
+<div id="crew"><img id="ptr" src="images/hero/painter.webp" width="1280" height="1280" fetchpriority="low" alt="A smiling painter in denim overalls leans on his ladder with a fan of colour cards in one hand and a brush in the other"></div></div></div>
 </section>
 
 <style>
@@ -186,7 +192,6 @@ ol{list-style:none;margin:0;padding:0}
 #years p{margin:0 0 20px;font-size:clamp(20px,1.9vw,28px);line-height:1.4;max-width:30ch}
 @media(max-width:760px){#years{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section id="home" data-c="#2b3f86"><div><img loading="lazy" src="images/family.webp" alt="A family hang a large white picture frame on a deep blue wall they have just painted"><h2>Home.</h2></div></section>
 <section id="years" data-c="#2b3f86">
 <h2>30+ years</h2>
 <div class="fr"><div><img loading="lazy" src="images/sit.webp" alt="A painter sits with his roller while a colleague talks a couple through their colours"></div></div>
@@ -262,32 +267,22 @@ footer small{display:block;margin-top:4vh;font-size:14px;color:#b9bec6}
 </main>
 <footer><p class="big">paintOcraft</p><div><a href="services.html">Services</a><a href="projects.html">Projects</a><a href="about.html">About</a><a href="monsoon-tips.html">Monsoon tips</a><a href="contact.html">Contact</a><a href="tel:+919158900012" aria-label="Call 91589 00012">91589 00012</a><a href="https://wa.me/919158900012?text=Hi%2C%20I%20would%20like%20to%20get%20my%20home%20painted.">WhatsApp</a><a href="https://www.instagram.com/paint.o.craft/">Instagram</a><a href="https://www.facebook.com/PaintOcraftFULLhouse/">Facebook</a></div><small>House painting in Pune. 4, Kodre, Florida Estate, Keshav Nagar, Mundhwa, Pune 411036. Open every day, 9:30 am to 8:30 pm.</small></footer>
 <script src="js/main.js"></script>
+<script src="hero.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),C=['#3a70cd','#158763','#b02c4a','#f2a11f'],calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const lines=['House painting in Pune, by people with 30+ years in paint. Scroll to repaint this room.','Calm by day, deep by lamplight.','For the room where everyone ends up after dinner.','Morning sun, even in July.'];
 // hand-brushed edge, drawn once; on scroll the colour only slides
 const N=48,edge=[...Array(N+1)].map((_,i)=>50+Math.sin(i*.21)*30+Math.sin(i*.63+1)*11+Math.sin(i*2.3)*4);
 const brush=c=>`<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path fill="${c}" d="M0 0L${edge.map((e,i)=>e.toFixed(1)+' '+(i/N*100).toFixed(1)).join('L')}L0 100Z"/></svg>`;
-$('cols').innerHTML=C.map((c,i)=>`<div class="lay" style="background:${c}">${i?brush(c):''}</div>`).join('');
-const names=['Cobalt','Emerald','Wine','Saffron'];$('chips').innerHTML=C.map((c,i)=>`<button type="button" aria-label="${names[i]}" aria-pressed="${!i}"><i style="background:${c}"></i></button>`).join('');
-const chips=[...$('chips').children];chips.forEach((b,i)=>b.onclick=()=>scrollTo({top:i/3.55*len+(i?2:0),behavior:calm?'auto':'smooth'}));
-const lay=[...$('cols').children],words=[0,1,2,3].map(i=>$('w'+i)),marks=[...document.querySelectorAll('[data-c]')].filter(m=>!m.hidden),pics=[...document.querySelectorAll('figure img')];
+const marks=[...document.querySelectorAll('[data-c]')].filter(m=>!m.hidden),pics=[...document.querySelectorAll('figure img')];
 const mix=(a,b,t)=>`color-mix(in oklch,${a},${b} ${(t*100).toFixed(1)}%)`,cl=x=>Math.max(0,Math.min(1,x)),ease=t=>t*t*(3-2*t);
-$('drip').firstElementChild.setAttribute('d','M0 120V'+[...Array(73)].map((_,i)=>{const x=i*20;return(62-x*.028+Math.sin(i*.19)*19+Math.sin(i*.53+2)*8+Math.sin(i*1.7)*2.2).toFixed(1)+(i<72?`L${x+20} `:'')}).join('')+'V121H0Z');
 const film=$('film'),bg=$('bg'),head=document.querySelector('header');
-let raf=0,ly=0,cur=-1,shown=-1,vh=1,len=1,pts=[],box=[],up=false,sol=false,wall='';
+let raf=0,ly=0,vh=1,len=1,pts=[],box=[],up=false,sol=false,wall='';
 // positions are measured once, not on every scroll step
-const measure=()=>{vh=innerHeight;const y=scrollY;len=film.offsetHeight-vh;pts=[[len,C[3]],...marks.map(m=>{const r=m.getBoundingClientRect();return[r.top+y+r.height*.45-vh*.5,m.dataset.c]})];box=pics.map(m=>{const r=m.parentNode.getBoundingClientRect();return[r.top+y,r.height]});shown=-1;go()};
-const hero=p=>{
-lay.forEach((l,i)=>{if(i)l.style.transform=`translate3d(${(-112+112*ease(cl((p-(i-1)-.18)/.62))).toFixed(2)}%,0,0)`});
-words.forEach((w,i)=>{const a=i?cl((p-(i-1)-.42)/.28):1,b=i<3?cl((p-i-.14)/.26):0;w.style.opacity=(a*(1-b)).toFixed(3);if(!calm)w.style.transform=`translate3d(0,${((1-ease(a))*9-ease(b)*9).toFixed(2)}vh,0)`});
-const n=Math.min(3,Math.max(0,Math.floor(p+.45)));if(n!==cur){cur=n;$('line').textContent=lines[n];$('name').textContent=names[n];chips.forEach((b,i)=>b.setAttribute('aria-pressed',i===n))}
-};
+const measure=()=>{vh=innerHeight;const y=scrollY;len=film.offsetHeight-vh;pts=[...marks.map(m=>{const r=m.getBoundingClientRect();return[r.top+y+r.height*.45-vh*.5,m.dataset.c]})];box=pics.map(m=>{const r=m.parentNode.getBoundingClientRect();return[r.top+y,r.height]});go()};
 const run=()=>{
-raf=0;const y=scrollY,want=cl(y/len)*3.55;
-if(want!==shown){const d=want-shown;shown=shown<0||calm||Math.abs(d)<.002||y>len+vh?want:shown+d*.2;hero(shown);if(shown!==want)go()}
-if(y>len-vh*.2){let c=pts[pts.length-1][1];for(let i=0;i<pts.length-1;i++)if(y<pts[i+1][0]){c=mix(pts[i][1],pts[i+1][1],ease(cl(((y-pts[i][0])/(pts[i+1][0]-pts[i][0])-.28)/.44)));break}if(c!==wall){bg.style.backgroundColor=wall=c;if(y<len+vh*1.2)$('drip').style.fill=c}
+raf=0;const y=scrollY;
+if(y>=0){let c=pts[pts.length-1][1];for(let i=0;i<pts.length-1;i++)if(y<pts[i+1][0]){c=y-pts[i][0]<(pts[i+1][0]-pts[i][0])/2?pts[i][1]:pts[i+1][1];break}if(c!==wall){bg.style.backgroundColor=wall=c;}
 if(!calm)pics.forEach((m,i)=>{const[t,h]=box[i];if(t+h>y&&t<y+vh)m.style.transform=`translate3d(0,${((t-y+h/2-vh/2)/vh*-5).toFixed(2)}%,0) scale(1.14)`})}
 const u=y===ly?up:y>ly&&y>vh*.5;if(u!==up){up=u;head.classList.toggle('up',u)}const so=y>len+vh*.9;if(so!==sol){sol=so;head.classList.toggle('solid',so)}ly=y;
 };
